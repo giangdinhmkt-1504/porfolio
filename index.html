@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Đinh Thị Hương Giang</title>
+<meta name="description" content="Portfolio ứng tuyển giảng viên Khoa Quản trị Marketing: sản phẩm thực tế, kinh nghiệm tại BCC, giảng dạy, nghiên cứu và học vấn.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&amp;family=Playfair+Display:wght@700;800&amp;family=Dancing+Script:wght@600&amp;display=swap" rel="stylesheet">
+<style>
+/* Plan: cream page, deep teal panels, sun/peach/sea accents; motion = hero entrance, one reveal per block, hover lift on cards */
+:root{--teal:#0d3f43;--teal2:#17696c;--sea:#7fc0b8;--sun:#f8cd76;--peach:#fcae8d;--cream:#fdf3ea;--paper:#fffaf4;--soft:#476265;color-scheme:light}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--teal)}
+img{max-width:100%}
+a{color:var(--teal)}a:hover{color:var(--teal2)}
+a.foot{color:#fff}a.foot:hover{color:var(--sun)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--teal2);outline-offset:3px;border-radius:6px}
+.panel a:focus-visible,footer a:focus-visible{outline-color:var(--sun)}
+.prog{position:fixed;left:0;right:0;top:0;height:4px;z-index:60;pointer-events:none}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--peach),var(--sun));transform:scaleX(0);transform-origin:0 50%}
+.bar{position:sticky;top:0;z-index:50;background:rgba(253,243,234,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:box-shadow .3s}
+.bar.stuck{box-shadow:0 8px 24px -14px rgba(13,63,67,.45)}
+.nl{position:relative}
+.nl::after{content:"";position:absolute;left:12px;right:12px;bottom:7px;height:2px;border-radius:2px;background:var(--peach);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.nl:hover::after,.nl.on::after{transform:scaleX(1)}
+.nl.on{color:var(--teal2)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hi{animation:rise .85s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--d,0)*90ms)}
+.par{will-change:transform}
+/* reveal on scroll: visible by default, hidden only when JS is running */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rd,0ms)}
+.js .panel.rv{transform:translateY(44px) scale(.965);transform-origin:50% 0}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.done{transition:opacity .3s,transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;transition-delay:0ms}
+.thumb{overflow:hidden;border-radius:16px}
+.thumb img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.num{font-variant-numeric:tabular-nums}
+.btn{transition:background-color .25s,transform .25s,box-shadow .25s}
+a.btn:hover{color:var(--hc);filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 10px 18px -10px rgba(0,0,0,.45)}
+a.btn:active{transform:translateY(0) scale(.97)}
+.pill{transition:background-color .25s,border-color .25s,transform .25s}
+.pill:hover{background:var(--peach);border-color:var(--peach);border-style:solid;transform:translateY(-2px)}
+.chip{transition:background-color .25s,color .25s,border-color .25s,transform .25s}
+.ico{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+li:hover>.ico{transform:rotate(-8deg) scale(1.08)}
+.sp{position:fixed;width:13px;height:13px;margin:-6px 0 0 -6px;pointer-events:none;z-index:70;background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:pop .75s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes pop{to{transform:translate(var(--dx),var(--dy)) scale(.3) rotate(120deg);opacity:0}}
+@media (hover:hover){
+ .card.done:hover{transform:translateY(-6px);box-shadow:0 20px 36px -18px rgba(0,0,0,.55)}
+ .card:hover .thumb img{transform:scale(1.06)}
+ .feature.done:hover{transform:translateY(-4px);box-shadow:0 20px 36px -18px rgba(0,0,0,.55)}
+ .feature:hover .thumb img{transform:scale(1.04)}
+ .card2.done:hover,.row.done:hover{transform:translateY(-4px);box-shadow:0 18px 30px -20px rgba(13,63,67,.5)}
+ .chip:hover{background:var(--sun);color:var(--teal);border-color:var(--sun);transform:translateY(-2px) rotate(-1deg)}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .js .rv{opacity:1!important;transform:none!important}
+ .sp{display:none}
+}
+@media print{.prog,.bar{display:none}.js .rv{opacity:1!important;transform:none!important}}
+
+@media (max-width:640px){
+ .bar{position:static;-webkit-backdrop-filter:none;backdrop-filter:none}
+ html{scroll-padding-top:8px}
+}
+
+</style>
+</head>
+<body>
+
+<div class="page" style="background: #fdf3ea; color: #0d3f43; font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 16px; line-height: 1.7"><div aria-hidden="true" class="prog"><i></i></div>
+<div class="bar"><nav aria-label="Mục trên trang" style="max-width: 1136px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<p style="margin: 0; font-weight: 600; font-size: 14px; line-height: 1.4">Giang Đinh <br/>Marketing &amp; Communication</p>
+<div style="display: flex; flex-wrap: wrap"><a class="nl" href="#san-pham" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 14px; font-weight: 500; text-decoration: none">Sản phẩm</a><a class="nl" href="#thuc-tien" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 14px; font-weight: 500; text-decoration: none">Thực tiễn</a><a class="nl" href="#giang-day" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 14px; font-weight: 500; text-decoration: none">Giảng dạy</a><a class="nl" href="#nghien-cuu" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 14px; font-weight: 500; text-decoration: none">Nghiên cứu</a><a class="nl" href="#hoc-van" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 14px; font-weight: 500; text-decoration: none">Học vấn</a><a class="nl" href="#lien-he" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 14px; font-weight: 500; text-decoration: none">Liên hệ</a></div></nav></div>
+<header class="hero" style="max-width: 1136px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 28px; padding-bottom: 56px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0">
+<p class="hi" style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 34px; color: #17696c; --d:0">Xin chào, tôi là</p>
+<h1 class="hi" style="margin: 6px 0 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: clamp(44px, 6.4vw, 80px); line-height: 1.2; --d:1">Đinh Thị<br/>Hương Giang</h1>
+<p class="hi" style="margin: 6px 0 0; font-family: 'Dancing Script', cursive; font-weight: 600; font-size: 38px; line-height: 1.4; color: #c9552d; --d:2">Marketing &amp; Giảng dạy</p>
+<p class="hi" style="margin: 14px 0 28px; max-width: 460px; --d:3">Kinh nghiệm 3 năm làm Truyền thông - Marketing thực chiến, cùng 4 năm làm các job part-time trước đó. Tinh thần ham học hỏi, luôn chủ động và xông pha trong mọi công việc, hoạt động với tinh thần "Nghiên cứu đi đôi với thực hành nghề nghiệp".</p>
+<div class="hi" style="display: flex; flex-wrap: wrap; gap: 12px; --d:4"><a href="#san-pham" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 99px; background: #0d3f43; color: #ffffff; font-weight: 600; text-decoration: none">Xem sản phẩm</a><a href="#giang-day" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 99px; background: #fcae8d; color: #0d3f43; font-weight: 600; text-decoration: none">Phần giảng dạy</a></div>
+</div>
+<div class="par" style="flex: 1 1 340px; max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; align-items: center">
+<div class="hi" style="width: 100%; max-width: 380px; padding: 26px 26px 0; box-sizing: border-box; background: #f8cd76; border-radius: 200px 200px 28px 28px; --d:4">
+<img alt="Chân dung Đinh Thị Hương Giang" src="images/chan-dung.png" style="display: block; width: 100%; height: 380px; object-fit: cover; object-position: 50% 21.8922%; border-radius: 170px 170px 0 0"/>
+</div>
+<p class="hi" style="margin: -34px 90px 0 0; padding: 18px 26px; background: #0d3f43; color: #ffffff; border-radius: 18px 30px 18px 26px; transform: rotate(-3deg); font-family: 'Dancing Script', cursive; font-weight: 600; font-size: 27px; line-height: 1.35; position: relative; --d:6">Nghiên cứu đi đôi với <br/>thực hành nghề nghiệp</p>
+</div></header>
+<section id="hoc-van" style="max-width: 1136px; margin: 0 auto; padding-left: 24px; padding-right: 24px; padding-bottom: 24px; box-sizing: border-box"><div class="panel rv" style="padding: 36px 24px; border-radius: 34px; background: #0d3f43; color: #ffffff"><h2 style="margin: 0 0 10px; font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: 40px; line-height: 1.25; color: inherit">Học vấn<svg aria-hidden="true" fill="#fcae8d" height="22" style="margin-left: 10px; vertical-align: middle" viewbox="0 0 24 24" width="22"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0Z"></path></svg></h2>
+<ol style="list-style: none; margin: 18px 0 32px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px"><li class="card2 rv" style="padding: 20px 22px; border-radius: 24px; border-top: 12px solid #f8cd76; background: #fffaf4; color: #0d3f43"><p style="margin: 0; font-weight: 600; font-size: 14px; color: #a8431f">2026 đến nay</p><h3 style="margin: 4px 0 6px; font-size: 18px; line-height: 1.45">Nghiên cứu sinh Báo chí học</h3><p style="margin: 0; font-size: 14px; color: #476265">Học viện Báo chí và Tuyên truyền, khóa 32.1</p></li><li class="card2 rv" style="padding: 20px 22px; border-radius: 24px; border-top: 12px solid #fcae8d; background: #fffaf4; color: #0d3f43"><p style="margin: 0; font-weight: 600; font-size: 14px; color: #a8431f">2023 đến 2025</p><h3 style="margin: 4px 0 6px; font-size: 18px; line-height: 1.45">Thạc sĩ Báo chí học</h3><p style="margin: 0; font-size: 14px; color: #476265">Học viện Báo chí và Tuyên truyền. GPA 3.47</p></li><li class="card2 rv" style="padding: 20px 22px; border-radius: 24px; border-top: 12px solid #7fc0b8; background: #fffaf4; color: #0d3f43"><p style="margin: 0; font-weight: 600; font-size: 14px; color: #a8431f">2019 đến 2023</p><h3 style="margin: 4px 0 6px; font-size: 18px; line-height: 1.45">Cử nhân Truyền thông đa phương tiện</h3><p style="margin: 0; font-size: 14px; color: #476265">Học viện Báo chí và Tuyên truyền. GPA 3.6. Khóa luận: Xây dựng kênh truyền thông trực tuyến và sản phẩm đa phương tiện cho Công ty TNHH Tech Brand.</p></li></ol>
+<div style="display: flex; flex-wrap: wrap; gap: 32px"><div style="flex: 1 1 320px"><h3 style="margin: 0 0 6px; font-size: 20px">Chứng chỉ</h3><p style="margin: 0">Nghiệp vụ sư phạm đại học (2024)<br/>Tiếng Anh VSTEP B2 (2025)<br/>Fundamentals of Digital Marketing, Google (2022)</p></div><div style="flex: 1 1 320px"><h3 style="margin: 0 0 6px; font-size: 20px">Công cụ</h3><p style="margin: 0">Phân tích: SPSS, Excel, Google Analytics<br/>SEO: Search Console, Semrush, Ahrefs<br/>Thiết kế: Canva, Capcut và bộ công cụ Adobe cơ bản</p></div></div><div style="margin-top: 28px"><a class="btn" href="https://drive.google.com/file/d/1CNnO-0vMIZUS4gf4SxwnlXLVjI6Czmt9/view?usp=sharing" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 99px; background: #fcae8d; color: #0d3f43; font-weight: 600; font-size: 14px; text-decoration: none; --hc:#0d3f43" target="_blank">Hồ sơ khoa học và Quyết định công nhận NCS</a></div></div></section><section id="san-pham" style="max-width: 1136px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box"><div class="panel rv" style="padding: 36px 24px; border-radius: 34px; background: #0d3f43; color: #ffffff">
+<h2 style="margin: 0 0 10px; font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: 40px; line-height: 1.25; color: inherit">Sản phẩm thực tế<svg aria-hidden="true" fill="#fcae8d" height="22" style="margin-left: 10px; vertical-align: middle" viewbox="0 0 24 24" width="22"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0Z"></path></svg></h2>
+<h3 style="margin: 36px 0 16px; font-family: 'Playfair Display', Georgia, serif; font-size: 24px; line-height: 1.4">Phim, video và podcast</h3>
+<div class="feature rv" style="display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 26px; background: #fffaf4; color: #0d3f43">
+<div class="thumb" style="flex: 1.5 1 420px; min-width: 0; display: flex"><img alt="Khung hình phim doanh nghiệp BCC" src="images/phim-bcc.jpg" style="display: block; flex: 1 1 auto; min-width: 0; width: 100%; height: 300px; object-fit: cover; border-radius: 20px"/></div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 20px 24px">
+<h4 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 26px; line-height: 1.4">Phim doanh nghiệp BCC: nhìn lại 23 năm phát triển</h4>
+<p style="margin: 0; color: #476265">Vai trò: viết kịch bản, tổ chức sản xuất.</p>
+<a class="btn" href="https://youtu.be/VYoK0_7Zha4" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 99px; background: #fcae8d; color: #0d3f43; font-weight: 600; font-size: 14px; text-decoration: none; align-self: flex-start; --hc:#0d3f43" target="_blank">Xem trên YouTube</a>
+</div></div><div style="height: 16px"></div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px"><div class="card rv" style="display: flex; flex-direction: column; gap: 12px; padding: 6px 6px 14px; border-radius: 22px; background: #fffaf4; color: #0d3f43">
+<div class="thumb"><img alt="Khung hình MV Nụ cười 18 20" decoding="async" loading="lazy" src="images/mv-nu-cuoi-18-20.jpg" style="display: block; width: 100%; height: 160px; object-fit: cover; border-radius: 16px; background: #6668ab"/></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1; padding: 0 8px">
+<h4 style="margin: 0; font-size: 16px; line-height: 1.45">MV Nụ cười 18 20</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #476265; flex-grow: 1">Group X. Ý tưởng, chốt kịch bản, quay, dựng và tổ chức sản xuất.</p>
+<a class="btn" href="https://www.youtube.com/watch?v=0rd9wqW98zU" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 99px; background: #fcae8d; color: #0d3f43; font-weight: 600; font-size: 14px; text-decoration: none; align-self: flex-start; --hc:#0d3f43" target="_blank">Xem MV</a>
+</div></div><div class="card rv" style="display: flex; flex-direction: column; gap: 12px; padding: 6px 6px 14px; border-radius: 22px; background: #fffaf4; color: #0d3f43">
+<div class="thumb"><img alt="Ảnh bìa phim ngắn Bức họa Ánh Dương" decoding="async" loading="lazy" src="images/phim-buc-hoa-anh-duong.jpg" style="display: block; width: 100%; height: 160px; object-fit: cover; border-radius: 16px; background: #6668ab"/></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1; padding: 0 8px">
+<h4 style="margin: 0; font-size: 16px; line-height: 1.45">Phim ngắn Bức họa Ánh Dương</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #476265; flex-grow: 1">Group X. Tổ chức sản xuất, đạo diễn và dựng.</p>
+<a class="btn" href="https://www.youtube.com/watch?v=0xM90zC8dWs" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 99px; background: #fcae8d; color: #0d3f43; font-weight: 600; font-size: 14px; text-decoration: none; align-self: flex-start; --hc:#0d3f43" target="_blank">Xem phim</a>
+</div></div><div class="card rv" style="display: flex; flex-direction: column; gap: 12px; padding: 6px 6px 14px; border-radius: 22px; background: #fffaf4; color: #0d3f43">
+<div class="thumb"><img alt="Ảnh bìa podcast Mystery Playlist" decoding="async" loading="lazy" src="images/podcast-mystery-playlist.jpg" style="display: block; width: 100%; height: 160px; object-fit: cover; border-radius: 16px; background: #6668ab; object-position: 50% 10.0491%"/></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1; padding: 0 8px">
+<h4 style="margin: 0; font-size: 16px; line-height: 1.45">Podcast Mystery Playlist – Hồ sơ bí ẩn</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #476265; flex-grow: 1">Leader dự án, duyệt kịch bản, dựng podcast<br/>Tối ưu SEO để lọt TOP 10 tìm kiếm theo từ khóa</p>
+<a class="btn" href="https://open.spotify.com/show/6NwKDveFk9Vf63hgJQXrFd" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 99px; background: #fcae8d; color: #0d3f43; font-weight: 600; font-size: 14px; text-decoration: none; align-self: flex-start; --hc:#0d3f43" target="_blank">Nghe trên Spotify</a>
+</div></div></div>
+<h3 style="margin: 36px 0 16px; font-family: 'Playfair Display', Georgia, serif; font-size: 24px; line-height: 1.4">Thương hiệu và kênh số tại BCC</h3><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px"><div class="card rv" style="display: flex; flex-direction: column; gap: 12px; padding: 6px 6px 14px; border-radius: 22px; background: #fffaf4; color: #0d3f43">
+<div class="thumb"><img alt="Ảnh fanpage BCC – Biochemistry Vietnam" decoding="async" loading="lazy" src="images/fanpage-bcc.png" style="display: block; width: 100%; height: 160px; object-fit: cover; border-radius: 16px; background: #fcae8d"/></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1; padding: 0 8px">
+<h4 style="margin: 0; font-size: 16px; line-height: 1.45">Fanpage BCC – Biochemistry Vietnam</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #476265; flex-grow: 1">Lượt nhắc thương hiệu trên Facebook tăng 30% sau 3 tháng.</p>
+<p class="pill" style="margin: 0; align-self: flex-start; padding: 8px 14px; border: 1.5px dashed #476265; border-radius: 99px; font-size: 13px; font-weight: 600"><a href="https://www.facebook.com/hoasinhvietnam" rel="noopener noreferrer" style="color: inherit" target="_blank">Xem ngay</a></p>
+</div></div><div class="card rv" style="display: flex; flex-direction: column; gap: 12px; padding: 6px 6px 14px; border-radius: 22px; background: #fffaf4; color: #0d3f43">
+<div class="thumb"><img alt="Ảnh fanpage Glucankid" decoding="async" loading="lazy" src="images/fanpage-glucankid.png" style="display: block; width: 100%; height: 160px; object-fit: cover; border-radius: 16px; background: #fcae8d"/></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1; padding: 0 8px">
+<h4 style="margin: 0; font-size: 16px; line-height: 1.45">Fanpage Glucankid</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #476265; flex-grow: 1">Ra mắt bộ sản phẩm, tổ chức sự kiện, minigame</p>
+<p class="pill" style="margin: 0; align-self: flex-start; padding: 8px 14px; border: 1.5px dashed #476265; border-radius: 99px; font-size: 13px; font-weight: 600"><a href="https://www.facebook.com/Glucankid.Siro" rel="noopener noreferrer" style="color: inherit" target="_blank">Xem ngay</a></p>
+</div></div><div class="card rv" style="display: flex; flex-direction: column; gap: 12px; padding: 6px 6px 14px; border-radius: 22px; background: #fffaf4; color: #0d3f43">
+<div class="thumb"><img alt="Ảnh fanpage BCC Pharma" decoding="async" loading="lazy" src="images/fanpage-bcc-pharma.png" style="display: block; width: 100%; height: 160px; object-fit: cover; border-radius: 16px; background: #fcae8d"/></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1; padding: 0 8px">
+<h4 style="margin: 0; font-size: 16px; line-height: 1.45">Fanpage BCC Pharma</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #476265; flex-grow: 1">Fanpage BCC Pharma chia sẻ sản phẩm, câu chuyện thương hiệu, sự kiện</p>
+<p class="pill" style="margin: 0; align-self: flex-start; padding: 8px 14px; border: 1.5px dashed #476265; border-radius: 99px; font-size: 13px; font-weight: 600"><a href="https://www.facebook.com/bccpharma/" style="color: inherit">Xem ngay</a></p>
+</div></div><div class="card rv" style="display: flex; flex-direction: column; gap: 12px; padding: 6px 6px 14px; border-radius: 22px; background: #fffaf4; color: #0d3f43">
+<div class="thumb"><img alt="Ảnh kênh TikTok Glucankid" decoding="async" loading="lazy" src="images/tiktok-glucankid.png" style="display: block; width: 100%; height: 160px; object-fit: cover; border-radius: 16px; background: #7fc0b8; object-position: 74.0665% 50%"/></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1; padding: 0 8px">
+<h4 style="margin: 0; font-size: 16px; line-height: 1.45">Kênh TikTok Glucankid</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #476265; flex-grow: 1">Lượt nhắc đến tăng 30% sau 3 tháng, đo bằng hashtag.<br/>Hệ thống 5 kênh vệ tinh.</p>
+<p class="pill" style="margin: 0; align-self: flex-start; padding: 8px 14px; border: 1.5px dashed #476265; border-radius: 99px; font-size: 13px; font-weight: 600"><a href="https://www.tiktok.com/@glucankid.siro" style="color: inherit">Xem ngay</a></p>
+</div></div><div class="card rv" style="display: flex; flex-direction: column; gap: 12px; padding: 6px 6px 14px; border-radius: 22px; background: #fffaf4; color: #0d3f43">
+<div class="thumb"><img alt="Ảnh kênh vệ tinh BCC Pharma" decoding="async" loading="lazy" src="images/tiktok-kenh-ve-tinh.png" style="display: block; width: 100%; height: 160px; object-fit: cover; border-radius: 16px; background: #7fc0b8"/></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1; padding: 0 8px">
+<h4 style="margin: 0; font-size: 16px; line-height: 1.45">Kênh vệ tinh BCC Pharma</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #476265; flex-grow: 1">Hệ thống kênh kéo lưu lượng về gian hàng.</p>
+<p class="pill" style="margin: 0; align-self: flex-start; padding: 8px 14px; border: 1.5px dashed #476265; border-radius: 99px; font-size: 13px; font-weight: 600"><a href="https://www.tiktok.com/@dilamsongchill" rel="noopener noreferrer" style="color: inherit" target="_blank">Xem ngay</a></p>
+</div></div><div class="card rv" style="display: flex; flex-direction: column; gap: 12px; padding: 6px 6px 14px; border-radius: 22px; background: #fffaf4; color: #0d3f43">
+<div class="thumb"><img alt="Ảnh website bccgroup.com.vn" decoding="async" loading="lazy" src="images/web-bccgroup.png" style="display: block; width: 100%; height: 160px; object-fit: cover; border-radius: 16px; background: #f8cd76"/></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1; padding: 0 8px">
+<h4 style="margin: 0; font-size: 16px; line-height: 1.45">Website bccgroup.com.vn</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #476265; flex-grow: 1">Thiết kế<br/>Lưu lượng tăng 50% sau 3 tháng, từ khóa Beta Glucan vào top 5 sau 6 tháng.</p>
+<a class="btn" href="https://bccgroup.com.vn" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 99px; background: #fcae8d; color: #0d3f43; font-weight: 600; font-size: 14px; text-decoration: none; align-self: flex-start; --hc:#0d3f43" target="_blank">Mở website</a>
+</div></div><div class="card rv" style="display: flex; flex-direction: column; gap: 12px; padding: 6px 6px 14px; border-radius: 22px; background: #fffaf4; color: #0d3f43">
+<div class="thumb"><img alt="Ảnh website bccpharma.com.vn" decoding="async" loading="lazy" src="images/web-bccpharma.png" style="display: block; width: 100%; height: 160px; object-fit: cover; border-radius: 16px; background: #f8cd76"/></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1; padding: 0 8px">
+<h4 style="margin: 0; font-size: 16px; line-height: 1.45">Website bccpharma.com.vn</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #476265; flex-grow: 1">Tối ưu nội dung cho công cụ tìm kiếm AI (GEO).</p>
+<a class="btn" href="https://bccpharma.com.vn" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 99px; background: #fcae8d; color: #0d3f43; font-weight: 600; font-size: 14px; text-decoration: none; align-self: flex-start; --hc:#0d3f43" target="_blank">Mở website</a>
+</div></div><div class="card rv" style="display: flex; flex-direction: column; gap: 12px; padding: 6px 6px 14px; border-radius: 22px; background: #fffaf4; color: #0d3f43">
+<div class="thumb"><img alt="Ảnh bao bì VitaShot và bộ Cia" decoding="async" loading="lazy" src="images/web-glucankid.png" style="display: block; width: 100%; height: 160px; object-fit: cover; border-radius: 16px; background: #fcae8d"/></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1; padding: 0 8px">
+<h4 style="margin: 0; font-size: 16px; line-height: 1.45">Website glucankid.vn</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #476265; flex-grow: 1">Lên ý tưởng, phối hợp đội thiết kế hoàn thiện.<br/>Tối ưu SEO, hệ thống banner, sản phẩm</p>
+<p class="pill" style="margin: 0; align-self: flex-start; padding: 8px 14px; border: 1.5px dashed #476265; border-radius: 99px; font-size: 13px; font-weight: 600; background-color: #FCAE8D"><a href="https://glucankid.vn/" rel="noopener noreferrer" style="color: inherit" target="_blank">Mở website</a></p>
+</div></div></div>
+<h3 style="margin: 36px 0 16px; font-family: 'Playfair Display', Georgia, serif; font-size: 24px; line-height: 1.4">Clip TikTok nổi bật</h3><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 270px)); justify-content: center; gap: 16px"><div class="card rv" style="display: flex; flex-direction: column; gap: 12px; padding: 6px 6px 14px; border-radius: 22px; background: #fffaf4; color: #0d3f43">
+<div class="thumb"><img alt="Ảnh bìa clip ra mắt Calcia, Zincia, Ironia" decoding="async" loading="lazy" src="images/clip-ve-tinh-bcc-pharma.png" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; background: #7fc0b8"/></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1; padding: 0 8px">
+<h4 style="margin: 0; font-size: 16px; line-height: 1.45">Clip kênh vệ tinh BCC Pharma</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #476265; flex-grow: 1">237.5K lượt xem<br/>10.7K tim</p>
+<a class="btn" href="https://www.tiktok.com/@dilamsongchill/video/7651458819855256853?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7667114692808279560" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 99px; background: #fcae8d; color: #0d3f43; font-weight: 600; font-size: 14px; text-decoration: none; align-self: flex-start; --hc:#0d3f43" target="_blank">Xem trên TikTok</a>
+</div></div><div class="card rv" style="display: flex; flex-direction: column; gap: 12px; padding: 6px 6px 14px; border-radius: 22px; background: #fffaf4; color: #0d3f43">
+<div class="thumb"><img alt="Ảnh bìa clip sinh nhật 5 tuổi Glucankid" decoding="async" loading="lazy" src="images/clip-sinh-nhat-glucankid.png" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; background: #7fc0b8"/></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1; padding: 0 8px">
+<h4 style="margin: 0; font-size: 16px; line-height: 1.45">Clip sinh nhật 5 tuổi Glucankid</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #476265; flex-grow: 1">Cả chiến dịch đạt 500.000 lượt tiếp cận, hơn 100.000 tương tác.</p>
+<a class="btn" href="http://tiktok.com/@glucankid.siro/video/7569831244482071815" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 99px; background: #fcae8d; color: #0d3f43; font-weight: 600; font-size: 14px; text-decoration: none; align-self: flex-start; --hc:#0d3f43" target="_blank">Xem trên TikTok</a>
+</div></div><div class="card rv" style="display: flex; flex-direction: column; gap: 12px; padding: 6px 6px 14px; border-radius: 22px; background: #fffaf4; color: #0d3f43">
+<div class="thumb"><img alt="Ảnh bìa clip nổi bật" decoding="async" loading="lazy" src="images/clip-live-vtv24.webp" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; background: #7fc0b8"/></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1; padding: 0 8px">
+<h4 style="margin: 0; font-size: 16px; line-height: 1.45">Clip cắt từ chương trình Live trên VTV24</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #476265; flex-grow: 1">858.9K lượt xem<br/>1898 tim</p>
+<a class="btn" href="https://www.tiktok.com/" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 99px; background: #fcae8d; color: #0d3f43; font-weight: 600; font-size: 14px; text-decoration: none; align-self: flex-start; --hc:#0d3f43" target="_blank">Xem trên TikTok</a>
+</div></div></div>
+<h3 style="margin: 36px 0 16px; font-family: 'Playfair Display', Georgia, serif; font-size: 24px; line-height: 1.4">Sản phẩm đa phương tiện</h3><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px"><div class="card rv" style="display: flex; flex-direction: column; gap: 12px; padding: 6px 6px 14px; border-radius: 22px; background: #fffaf4; color: #0d3f43">
+<div class="thumb"><img alt="Ảnh mở đầu Mega Story về PGS.TS Nguyễn Đức Dũng" decoding="async" loading="lazy" src="images/mega-story.jpg" style="display: block; width: 100%; height: 160px; object-fit: cover; border-radius: 16px; background: #6668ab"/></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1; padding: 0 8px">
+<h4 style="margin: 0; font-size: 16px; line-height: 1.45">Mega Story: PGS.TS Nguyễn Đức Dũng</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #476265; flex-grow: 1">Thiết kế, biên tập. Kỷ niệm 60 năm thành lập Viện Báo chí.</p>
+<a class="btn" href="https://drive.google.com/file/d/1fEuOa7G17m4Sgitw4KEa5eE2UjGehMGR/view?usp=sharing" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 99px; background: #fcae8d; color: #0d3f43; font-weight: 600; font-size: 14px; text-decoration: none; align-self: flex-start; --hc:#0d3f43" target="_blank">Xem bài</a>
+</div></div><div class="card rv" style="display: flex; flex-direction: column; gap: 12px; padding: 6px 6px 14px; border-radius: 22px; background: #fffaf4; color: #0d3f43">
+<div class="thumb"><img alt="Ảnh bìa bài Chuông báo cháy" decoding="async" loading="lazy" src="images/shorthand-chuong-bao-chay.jpg" style="display: block; width: 100%; height: 160px; object-fit: cover; border-radius: 16px; background: #6668ab"/></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1; padding: 0 8px">
+<h4 style="margin: 0; font-size: 16px; line-height: 1.45">Chuông báo cháy – Hồi chuông cảnh tỉnh</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #476265; flex-grow: 1">Bản xem hiển thị trên Shorthand</p>
+<a class="btn" href="https://preview.shorthand.com/LxhLjTnFUVRCAIsD" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 99px; background: #fcae8d; color: #0d3f43; font-weight: 600; font-size: 14px; text-decoration: none; align-self: flex-start; --hc:#0d3f43" target="_blank">Đọc bài</a>
+</div></div><div class="card rv" style="display: flex; flex-direction: column; gap: 12px; padding: 6px 6px 14px; border-radius: 22px; background: #fffaf4; color: #0d3f43">
+<div class="thumb"><img alt="Ảnh bìa bài Hỏa hoạn" decoding="async" loading="lazy" src="images/shorthand-hoa-hoan.jpg" style="display: block; width: 100%; height: 160px; object-fit: cover; border-radius: 16px; background: #6668ab"/></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1; padding: 0 8px">
+<h4 style="margin: 0; font-size: 16px; line-height: 1.45">Hỏa hoạn – Những con số đáng buồn</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #476265; flex-grow: 1">Bản xem hiển thị trên Shorthand</p>
+<a class="btn" href="https://preview.shorthand.com/imYOGFU20yIIYK2h" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 99px; background: #fcae8d; color: #0d3f43; font-weight: 600; font-size: 14px; text-decoration: none; align-self: flex-start; --hc:#0d3f43" target="_blank">Đọc bài</a>
+</div></div><div class="card rv" style="display: flex; flex-direction: column; gap: 12px; padding: 6px 6px 14px; border-radius: 22px; background: #fffaf4; color: #0d3f43">
+<div class="thumb"><img alt="Ảnh F&amp;B Việt Nam: Thách thức và vận hội" decoding="async" height="901" loading="lazy" src="images/shorthand-fb-viet-nam.webp" style="max-width: 100%; height: 162px; display: block; object-fit: cover; width: 1899px; aspect-ratio: 1899 / 901; border-radius: 16px" width="1899"/></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1; padding: 0 8px">
+<h4 style="margin: 0; font-size: 16px; line-height: 1.45">F&amp;B Việt Nam: Thách thức và vận hội</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #476265; flex-grow: 1">Bản xem hiển thị trên Shorthand</p>
+<a class="btn" href="https://preview.shorthand.com/pLWGV0iWlJQWW5eO" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 99px; background: #fcae8d; color: #0d3f43; font-weight: 600; font-size: 14px; text-decoration: none; align-self: flex-start; --hc:#0d3f43" target="_blank">Đọc bài</a>
+</div></div></div>
+<h3 style="margin: 36px 0 16px; font-family: 'Playfair Display', Georgia, serif; font-size: 24px; line-height: 1.4">Thiết kế</h3><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px"><div class="card rv" style="display: flex; flex-direction: column; gap: 12px; padding: 6px 6px 14px; border-radius: 22px; background: #fffaf4; color: #0d3f43">
+<div class="thumb"><img alt="Ảnh Banner Fanpage" decoding="async" loading="lazy" src="images/thiet-ke-banner-fanpage.jpg" style="display: block; width: 100%; height: 317px; object-fit: contain; border-radius: 16px; background: #ffffff"/></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1; padding: 0 8px">
+<h4 style="margin: 0; font-size: 16px; line-height: 1.45">Banner Fanpage </h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #476265; flex-grow: 1">Thiết kế banner đăng Page</p>
+<p class="pill" style="margin: 0; align-self: flex-start; padding: 8px 14px; border: 1.5px dashed #476265; border-radius: 99px; font-size: 13px; font-weight: 600"><a href="https://www.facebook.com/profile.php?id=61562146594079&amp;sk=photos" rel="noopener noreferrer" style="color: inherit" target="_blank">Chi tiết</a></p>
+</div></div><div class="card rv" style="display: flex; flex-direction: column; gap: 12px; padding: 6px 6px 14px; border-radius: 22px; background: #fffaf4; color: #0d3f43">
+<div class="thumb"><img alt="Ảnh Brandkit của Glucankid" decoding="async" loading="lazy" src="images/brandkit-glucankid.png" style="display: block; width: 100%; height: 313px; object-fit: contain; border-radius: 16px; background: #ffffff"/></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1; padding: 0 8px">
+<h4 style="margin: 0; font-size: 16px; line-height: 1.45">Brandkit của Glucankid</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #476265; flex-grow: 1">Biên tập nội dung, thiết kế</p>
+<p class="pill" style="margin: 0; align-self: flex-start; padding: 8px 14px; border: 1.5px dashed #476265; border-radius: 99px; font-size: 13px; font-weight: 600"><a href="https://canva.link/2sxn6lc0fm7mupc" rel="noopener noreferrer" style="color: inherit" target="_blank">Chi tiết</a></p>
+</div></div><div class="card rv" style="display: flex; flex-direction: column; gap: 12px; padding: 6px 6px 14px; border-radius: 22px; background: #fffaf4; color: #0d3f43">
+<div class="thumb"><img alt="Ảnh Brandkit của BCC Pharma" decoding="async" loading="lazy" src="images/brandkit-bcc-pharma.png" style="display: block; width: 100%; height: 312px; object-fit: contain; border-radius: 16px; background: #ffffff"/></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1; padding: 0 8px">
+<h4 style="margin: 0; font-size: 16px; line-height: 1.45">Brandkit của BCC Pharma</h4>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #476265; flex-grow: 1">Biên tập nội dung, thiết kế</p>
+<p class="pill" style="margin: 0; align-self: flex-start; padding: 8px 14px; border: 1.5px dashed #476265; border-radius: 99px; font-size: 13px; font-weight: 600"><a href="https://canva.link/sqvb877jsvu91dn" rel="noopener noreferrer" style="color: inherit" target="_blank">Chi tiết</a></p>
+</div></div></div></div></section>
+<section class="rv" style="max-width: 1136px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 48px; display: flex; flex-wrap: wrap; gap: 44px; align-items: center">
+<div class="rv" style="flex: 1 1 300px; min-height: 300px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 36px; box-sizing: border-box; background: #7fc0b8; border-radius: 48% 52% 30px 30px / 42% 42% 30px 30px"><p style="margin: 0; font-family: 'Dancing Script', cursive; font-weight: 600; font-size: 36px; line-height: 1.5">Học từ thị trường,<br/>dạy bằng tình huống</p></div>
+<div style="flex: 1.5 1 460px; min-width: 0"><h2 style="margin: 0 0 10px; font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: 40px; line-height: 1.25; color: inherit"><span>Kinh nghiệm</span><svg aria-hidden="true" fill="#fcae8d" height="22" style="margin-left: 10px; vertical-align: middle" viewbox="0 0 24 24" width="22"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0Z"></path></svg></h2><ul style="list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 26px"><li style="display: flex; gap: 16px; align-items: flex-start"><div class="ico" style="flex: none; width: 56px; height: 56px; border-radius: 16px; background: #0d3f43; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="none" height="28" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="28"><path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"></path></svg></div><div><h3 style="margin: 0; font-size: 17px">Giảng dạy</h3><p style="margin: 2px 0 0; font-size: 14px; color: #476265">Soạn bài, giảng trực tiếp, tổ chức thực hành và chấm bài.</p></div></li><li style="display: flex; gap: 16px; align-items: flex-start"><div class="ico" style="flex: none; width: 56px; height: 56px; border-radius: 16px; background: #0d3f43; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="none" height="28" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="28"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1-4.5-4.3 6.1-.8z"></path></svg></div><div><h3 style="margin: 0; font-size: 17px">Quản trị thương hiệu</h3><p style="margin: 2px 0 0; font-size: 14px; color: #476265">Tái định vị, nhận diện, truyền thông tích hợp.</p></div></li><li style="display: flex; gap: 16px; align-items: flex-start"><div class="ico" style="flex: none; width: 56px; height: 56px; border-radius: 16px; background: #0d3f43; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="none" height="28" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="28"><path d="M3 4h2l2.4 11h10.2L20 7H6M9 19.5h.01M17 19.5h.01"></path></svg></div><div><h3 style="margin: 0; font-size: 17px">Marketing số và TMĐT</h3><p style="margin: 2px 0 0; font-size: 14px; color: #476265">Gian hàng Shopee, TikTok, website và tối ưu quảng cáo.</p></div></li><li style="display: flex; gap: 16px; align-items: flex-start"><div class="ico" style="flex: none; width: 56px; height: 56px; border-radius: 16px; background: #0d3f43; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="none" height="28" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="28"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path></svg></div><div><h3 style="margin: 0; font-size: 17px">Nghiên cứu công chúng</h3><p style="margin: 2px 0 0; font-size: 14px; color: #476265">Cách công chúng trẻ tiếp nhận và né tránh tin tức.</p></div></li></ul></div>
+</section>
+<section class="rv" style="max-width: 1136px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 56px"><div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; padding: 38px 32px; background: #f8cd76; border-radius: 60px 60px 30px 30px"><p style="flex: 1 1 240px; margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 24px; line-height: 1.5">Ba kết quả nổi bật từ công việc tại BCC.</p><div style="flex: 2.4 1 520px; display: flex; flex-wrap: wrap; row-gap: 18px"><div style="flex: 1 1 170px; padding: 0 18px; border-left: 3px solid #0d3f4333"><p class="num" data-count="167" data-pre="" data-suf="%" style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: 40px; line-height: 1.3">167%</p><p style="margin: 0; font-size: 13px; line-height: 1.6">mức tăng doanh thu Shopee Mall BCC Pharma sau 3 tháng tiếp nhận gian hàng</p></div><div style="flex: 1 1 170px; padding: 0 18px; border-left: 3px solid #0d3f4333"><p class="num" data-count="20" data-pre="+" data-suf="%" style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: 40px; line-height: 1.3">+20%</p><p style="margin: 0; font-size: 13px; line-height: 1.6">GMV quý IV/2025 của Glucankid sau tái định vị thương hiệu</p></div><div style="flex: 1 1 170px; padding: 0 18px; border-left: 3px solid #0d3f4333"><p class="num" data-count="500000" data-pre="" data-suf="" style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: 40px; line-height: 1.3">500.000</p><p style="margin: 0; font-size: 13px; line-height: 1.6">lượt tiếp cận trong chiến dịch sinh nhật 5 tuổi Glucankid trên TikTok</p></div></div></div></section>
+<section class="rv" id="thuc-tien" style="max-width: 1136px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 48px"><h2 style="margin: 0 0 10px; font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: 40px; line-height: 1.25; color: inherit">Từ chiến dịch thật đến bài giảng<svg aria-hidden="true" fill="#fcae8d" height="22" style="margin-left: 10px; vertical-align: middle" viewbox="0 0 24 24" width="22"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0Z"></path></svg></h2><p style="margin: 0 0 10px; color: #476265">Từ 04/2023 đến nay tại Công ty Cổ phần Công nghệ Hóa Sinh Việt Nam (BCC), qua ba vị trí.</p><div class="rv row" style="display: flex; flex-wrap: wrap; border-radius: 28px; overflow: hidden; background: #fffaf4; margin-top: 18px"><div style="flex: 1 1 230px; padding: 28px; background: #f8cd76"><h3 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 23px; line-height: 1.4">Quản lý ngành hàng BCC Pharma</h3><p style="margin: 10px 0 0; font-weight: 600; font-size: 14px">01/2026 đến nay</p></div><div style="flex: 3.4 1 420px; min-width: 0; padding: 24px 30px"><ul style="margin: 0 0 14px; padding-left: 20px"><li>Doanh thu Shopee Mall tăng 167% sau 3 tháng tiếp nhận gian hàng</li><li>Ra mắt Calcia, Zincia và Ironia trên TikTok, xây hệ thống kênh vệ tinh kéo lưu lượng về shop</li><li>Tìm kiếm và làm việc với KOC, triển khai các chiến dịch Affiliate</li><li>Vận hành sàn, tối ưu quảng cáo, xây giá combo, nghiên cứu insight khách hàng</li><li>Tối ưu nội dung website cho công cụ tìm kiếm AI (GEO), tham vấn Ban điều hành về chiến lược marketing</li></ul></div></div><div class="rv row" style="display: flex; flex-wrap: wrap; border-radius: 28px; overflow: hidden; background: #fffaf4; margin-top: 18px"><div style="flex: 1 1 230px; padding: 28px; background: #fcae8d"><h3 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 23px; line-height: 1.4">Trưởng nhóm thương hiệu Glucankid</h3><p style="margin: 10px 0 0; font-weight: 600; font-size: 14px">06/2024 đến 12/2025</p></div><div style="flex: 3.4 1 420px; min-width: 0; padding: 24px 30px"><ul style="margin: 0 0 14px; padding-left: 20px"><li>Tái định vị thương hiệu, GMV quý IV/2025 tăng 20%</li><li>Lượt nhắc đến trên TikTok tăng 30% sau 3 tháng, đo bằng hashtag</li><li>Chiến dịch sinh nhật 5 tuổi đạt 500.000 lượt tiếp cận, hơn 100.000 lượt tương tác</li><li>Lập kế hoạch truyền thông tích hợp, phối hợp R&amp;D, Sales, agency và chuẩn hóa brand guideline</li><li>Tìm kiếm, làm việc với các KOL, KOC, triển khai Affiliate cho thương hiệu<br/></li></ul></div></div><div class="rv row" style="display: flex; flex-wrap: wrap; border-radius: 28px; overflow: hidden; background: #fffaf4; margin-top: 18px"><div style="flex: 1 1 230px; padding: 28px; background: #7fc0b8"><h3 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 23px; line-height: 1.4">Chuyên viên PR và Branding</h3><p style="margin: 10px 0 0; font-weight: 600; font-size: 14px">04/2023 đến 05/2024</p></div><div style="flex: 3.4 1 420px; min-width: 0; padding: 24px 30px"><ul style="margin: 0 0 14px; padding-left: 20px"><li>Ra mắt bộ nhận diện thương hiệu mới cho BCC</li><li>Lưu lượng website tăng 50% sau 3 tháng, từ khóa Beta Glucan vào top 5 tìm kiếm sau 6 tháng</li><li>Lượt nhắc đến thương hiệu trên Facebook tăng 30% sau 3 tháng</li><li>Xây dựng website bccgroup.com.vn, tổ chức sự kiện tại triển lãm Medipharm</li></ul></div></div></section>
+<section id="giang-day" style="max-width: 1136px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 48px"><div class="panel rv" style="padding: 48px 32px; border-radius: 44px; background: #0d3f43; color: #ffffff">
+<h2 style="margin: 0 0 10px; font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: 40px; line-height: 1.25; color: inherit">Giảng dạy<svg aria-hidden="true" fill="#fcae8d" height="22" style="margin-left: 10px; vertical-align: middle" viewbox="0 0 24 24" width="22"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0Z"></path></svg></h2>
+<p style="margin: 0 0 30px; color: #bcd8d6">Tôi đã có chứng chỉ nghiệp vụ sư phạm đại học (2024) và kinh nghiệm trợ giảng tại Học viện Báo chí và Tuyên truyền.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; margin-bottom: 36px">
+<div style="flex: 1 1 320px"><h3 style="margin: 0 0 8px; color: #f8cd76; font-size: 19px">Trợ giảng Công chúng Báo chí – Truyền thông</h3><p style="margin: 0">Soạn bài và giảng trực tiếp, tổ chức thực hành, chấm bài cho sinh viên các lớp Quảng cáo, Xuất bản điện tử, Biên tập xuất bản. Tại doanh nghiệp, tôi tổ chức đào tạo nội bộ cho nhân viên mới.</p><p style="margin: 0">Ngoài ra, trước đó tôi đã có kinh nghiệm làm gia sư trong 3 năm học đại học. Và đặc biệt có đam mê với công việc giảng dạy.</p></div>
+<div style="flex: 1 1 320px"><h3 style="margin: 0 0 12px; color: #f8cd76; font-size: 19px">Học phần định hướng đảm nhận</h3><ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 9px"><li class="chip" style="padding: 6px 15px; border: 1.5px solid #ffffff66; border-radius: 99px; font-size: 14px">Marketing căn bản</li><li class="chip" style="padding: 6px 15px; border: 1.5px solid #ffffff66; border-radius: 99px; font-size: 14px">Marketing số và thương mại điện tử</li><li class="chip" style="padding: 6px 15px; border: 1.5px solid #ffffff66; border-radius: 99px; font-size: 14px">Quản trị thương hiệu</li><li class="chip" style="padding: 6px 15px; border: 1.5px solid #ffffff66; border-radius: 99px; font-size: 14px">Truyền thông marketing tích hợp</li><li class="chip" style="padding: 6px 15px; border: 1.5px solid #ffffff66; border-radius: 99px; font-size: 14px">Hành vi người tiêu dùng</li><li class="chip" style="padding: 6px 15px; border: 1.5px solid #ffffff66; border-radius: 99px; font-size: 14px">Nghiên cứu marketing</li><li class="chip" style="padding: 6px 15px; border: 1.5px solid #ffffff66; border-radius: 99px; font-size: 14px">Học phần theo yêu cầu của nhà trường</li></ul></div></div>
+</div></section>
+<section class="rv" id="nghien-cuu" style="max-width: 1136px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 48px"><h2 style="margin: 0 0 10px; font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: 40px; line-height: 1.25; color: inherit">Nghiên cứu<svg aria-hidden="true" fill="#fcae8d" height="22" style="margin-left: 10px; vertical-align: middle" viewbox="0 0 24 24" width="22"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0Z"></path></svg></h2>
+<p style="margin: 0 0 28px; color: #476265">Mạch nghiên cứu của tôi: công chúng trẻ tiếp nhận, và né tránh, tin tức như thế nào.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 20px"><div style="flex: 1 1 320px; padding: 28px; border-radius: 28px; background: #fcae8d"><p style="margin: 0 0 10px; font-weight: 600; font-size: 14px">Luận án tiến sĩ đang thực hiện, dự kiến bảo vệ 12/2028</p><h3 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 22px; line-height: 1.45">Hành vi tiếp nhận tin tức chính trị trên báo chí của công chúng thế hệ Z tại Việt Nam hiện nay</h3></div><div style="flex: 1 1 320px; padding: 28px; border-radius: 28px; background: #7fc0b8"><p style="margin: 0 0 10px; font-weight: 600; font-size: 14px">Luận văn thạc sĩ, 2025, đạt 8/10</p><h3 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 22px; line-height: 1.45">Hành vi lảng tránh tin tức báo chí của công chúng trẻ tại Việt Nam hiện nay</h3></div></div>
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 36px; margin-top: 20px; padding: 30px 28px; border-radius: 28px; background: #fffaf4">
+<div style="flex: 1 1 320px"><p style="margin: 0; font-weight: 600; font-size: 14px">Đề tài khoa học sinh viên 2022, Chủ nhiệm đề tài</p><h3 style="margin: 6px 0 12px; font-size: 20px; line-height: 1.45">Kể chuyện bằng hình ảnh trong tác phẩm Mega Story trên báo mạng điện tử</h3><p style="margin: 0 0 12px">Khảo sát VietnamPlus và Tuổi Trẻ từ tháng 1 đến tháng 5/2022, kết hợp phân tích nội dung, phỏng vấn sâu và bảng hỏi.</p><p style="margin: 0">Nhóm đề xuất 10 nguyên tắc và quy trình 5 bước kể chuyện bằng hình ảnh: xác định thông điệp, viết kịch bản thô, chọn yếu tố hình ảnh, sản xuất, biên tập.</p></div>
+</div></section>
+<footer class="rv" id="lien-he" style="background: #0d3f43; color: #ffffff"><div style="max-width: 1136px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 56px; padding-bottom: 56px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 320px"><h2 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 38px; line-height: 1.35">Liên hệ với tôi</h2><p style="margin: 0; color: #bcd8d6">Nếu cần thêm bất kỳ thông tin chi tiết nào, tôi rất sẵn lòng cung cấp!</p></div>
+<div style="flex: 1.4 1 380px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px">
+<div style="padding: 14px 18px; border: 1.5px solid #ffffff40; border-radius: 18px; overflow-wrap: anywhere"><p style="margin: 0; font-size: 13px; color: #bcd8d6">Email</p><a class="foot" href="mailto:giangdinhmkt@gmail.com" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 15px">giangdinhmkt@gmail.com</a></div><div style="padding: 14px 18px; border: 1.5px solid #ffffff40; border-radius: 18px; overflow-wrap: anywhere"><p style="margin: 0; font-size: 13px; color: #bcd8d6">Điện thoại</p><a class="foot" href="tel:0383649831" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 15px">0383 649 831</a></div><div style="padding: 14px 18px; border: 1.5px solid #ffffff40; border-radius: 18px; overflow-wrap: anywhere"><p style="margin: 0; font-size: 13px; color: #bcd8d6">LinkedIn</p><a class="foot" href="https://www.linkedin.com/in/giangdinhmkt/" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 15px">linkedin.com/in/giangdinhmkt</a></div><div style="padding: 14px 18px; border: 1.5px solid #ffffff40; border-radius: 18px; overflow-wrap: anywhere"><p style="margin: 0; font-size: 13px; color: #bcd8d6">Ngày sinh và nơi ở</p><p style="margin: 0; min-height: 44px; display: flex; align-items: center; font-weight: 600; font-size: 15px">15/04/2001, Ô Diên, Hà Nội</p></div>
+</div></div></footer>
+</div>
+
+<script>
+(function(){
+var d=document,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var bar=d.querySelector('.bar'),prog=d.querySelector('.prog i'),par=d.querySelector('.par'),tick=false;
+function onScroll(){
+ if(tick)return;tick=true;
+ requestAnimationFrame(function(){
+  var y=window.pageYOffset,h=d.documentElement.scrollHeight-window.innerHeight;
+  prog.style.transform='scaleX('+(h>0?Math.min(1,y/h):0).toFixed(4)+')';
+  if(bar)bar.classList.toggle('stuck',y>8);
+  if(y<160)[].forEach.call(d.querySelectorAll('.nl.on'),function(a){a.classList.remove('on');});
+  if(par&&!rm&&y<900)par.style.transform='translate3d(0,'+Math.min(40,y*0.05).toFixed(1)+'px,0)';
+  tick=false;
+ });
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+function count(el){
+ var to=parseFloat(el.getAttribute('data-count')),pre=el.getAttribute('data-pre')||'',suf=el.getAttribute('data-suf')||'',final=el.textContent,t0=null;
+ if(rm||isNaN(to))return;
+ function f(t){
+  if(t0===null)t0=t;
+  var p=Math.min(1,(t-t0)/1400),v=Math.round(to*(1-Math.pow(1-p,3)));
+  el.textContent=p<1?pre+fmt(v)+suf:final;
+  if(p<1)requestAnimationFrame(f);
+ }
+ requestAnimationFrame(f);
+}
+function show(el){
+ el.classList.add('in');
+ setTimeout(function(){el.classList.add('done');},1300);
+}
+var rv=[].slice.call(d.querySelectorAll('.rv'));
+// stagger siblings that sit in the same grid
+rv.forEach(function(el){
+ var sibs=[].filter.call(el.parentNode.children,function(c){return c.classList.contains('rv');});
+ var i=sibs.indexOf(el);
+ if(sibs.length>1)el.style.setProperty('--rd',((i%4)*80)+'ms');
+});
+var nums=[].slice.call(d.querySelectorAll('[data-count]'));
+function revealAll(){rv.forEach(show);}
+if(!('IntersectionObserver' in window)||rm){revealAll();}
+else{
+ var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});
+ },{rootMargin:'0px 0px -6% 0px',threshold:0});
+ rv.forEach(function(el){io.observe(el);});
+ var io2=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){count(e.target);io2.unobserve(e.target);}});
+ },{threshold:0.6});
+ nums.forEach(function(el){io2.observe(el);});
+ // active nav link
+ var links={};[].forEach.call(d.querySelectorAll('.nl'),function(a){links[a.getAttribute('href').slice(1)]=a;});
+ var io3=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+   if(!e.isIntersecting)return;
+   for(var k in links)links[k].classList.toggle('on',k===e.target.id);
+  });
+ },{rootMargin:'-40% 0px -55% 0px',threshold:0});
+ [].forEach.call(d.querySelectorAll('section[id],footer[id]'),function(s){io3.observe(s);});
+}
+addEventListener('beforeprint',revealAll);
+// click sparkles
+if(!rm){
+ var cols=['#fcae8d','#f8cd76','#7fc0b8','#ffffff'];
+ addEventListener('pointerdown',function(e){
+  if(e.button>0)return;
+  for(var i=0;i<6;i++){
+   var s=d.createElement('i'),a=(Math.PI*2*i/6)+Math.random()*0.6,r=26+Math.random()*22;
+   s.className='sp';
+   s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';
+   s.style.setProperty('--dx',(Math.cos(a)*r).toFixed(1)+'px');
+   s.style.setProperty('--dy',(Math.sin(a)*r).toFixed(1)+'px');
+   s.style.setProperty('--c',cols[i%cols.length]);
+   d.body.appendChild(s);
+   (function(n){setTimeout(function(){if(n.parentNode)n.parentNode.removeChild(n);},800);})(s);
+  }
+ },{passive:true});
+}
+})();
+
+</script>
+</body>
+</html>
